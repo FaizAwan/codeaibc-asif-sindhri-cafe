@@ -1,4 +1,4 @@
-# sindhri-cafe
+# SINDHRI Café
 
 Built by **Asif** with CodeAIBC Studio.
 
