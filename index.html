@@ -17,7 +17,7 @@
 <style>
 :root{
   --cream:#F6EDE3; --beige:#E7D3C0; --sand:#C8A88A; --coffee:#8B6A4F; --espresso:#3D2A1F;
-  --ink:#160D08; --maroon:#7A1E2B; --indigo:#1F3A5F; --brass:#B07D3C; --leaf:#2E6B4F; --sun:#E9A13B;
+  --ink:#241610; --maroon:#6E4B32; --indigo:#3D2A1F; --brass:#A9825F; --leaf:#8B6A4F; --sun:#C8A88A;
   --sans:"Archivo",system-ui,sans-serif; --serif:"Marcellus",Georgia,serif; --urdu:"Noto Nastaliq Urdu",serif;
   --ease:cubic-bezier(.22,1,.36,1); --shadow:0 34px 70px -24px rgba(22,13,8,.55);
 }
@@ -47,9 +47,9 @@ h1,h2,h3{line-height:1.02}
 .reveal{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
-.ajrak{height:24px;background:url(__IMG3__) center/320px repeat-x;position:relative;z-index:5}
-.ajrak::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(122,30,43,.3),transparent 30%,transparent 70%,rgba(31,58,95,.3))}
-.truck-strip{height:14px;background:repeating-linear-gradient(90deg,var(--maroon) 0 46px,var(--sun) 46px 92px,var(--leaf) 92px 138px,var(--indigo) 138px 184px)}
+.ajrak{height:10px;background:linear-gradient(90deg,var(--espresso),var(--coffee) 30%,var(--sand) 50%,var(--coffee) 70%,var(--espresso));position:relative;z-index:5}
+.ajrak::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(61,42,31,.35),transparent 30%,transparent 70%,rgba(61,42,31,.35))}
+.truck-strip{height:8px;background:linear-gradient(90deg,var(--sand),var(--coffee) 50%,var(--sand))}
 
 /* NAV */
 nav{position:fixed;inset:0 0 auto;z-index:70;transition:.45s var(--ease);padding:18px 0;color:var(--cream)}
@@ -73,7 +73,7 @@ nav.scrolled{padding:9px 0;background:rgba(22,13,8,.82);backdrop-filter:blur(18p
   border-radius:999px;display:grid;place-items:center;font-size:.72rem;padding:0 6px}
 .burger{display:none;background:none;border:0;width:48px;height:48px;flex-direction:column;justify-content:center;align-items:center;gap:7px}
 .burger span{display:block;width:26px;height:3px;background:var(--cream);transition:.35s;border-radius:2px;box-shadow:0 1px 8px rgba(0,0,0,.6)}
-.mobile-menu{position:fixed;inset:0;z-index:69;background:linear-gradient(165deg,var(--maroon),#2a0a10 70%);
+.mobile-menu{position:fixed;inset:0;z-index:69;background:linear-gradient(165deg,var(--coffee),var(--ink) 75%);
   display:none;flex-direction:column;justify-content:center;padding:0 10vw;gap:4px}
 .mobile-menu.open{display:flex;animation:menuIn .65s var(--ease)}
 @keyframes menuIn{from{clip-path:circle(0 at calc(100% - 44px) 44px)}to{clip-path:circle(150% at calc(100% - 44px) 44px)}}
@@ -105,7 +105,7 @@ nav.scrolled{padding:9px 0;background:rgba(22,13,8,.82);backdrop-filter:blur(18p
 .hero-cup-wrap{position:absolute;left:50%;top:43.5%;z-index:5;width:min(410px,72vw);transform:translate(-50%,-50%);will-change:transform,opacity}
 .hero-cup{position:relative;filter:drop-shadow(0 60px 60px rgba(0,0,0,.6))}
 .hero-cup .glow{position:absolute;inset:-16% -22%;border-radius:50%;z-index:-1;
-  background:radial-gradient(circle,rgba(233,161,59,.5),rgba(233,161,59,0) 65%);filter:blur(10px)}
+  background:radial-gradient(circle,rgba(200,168,138,.55),rgba(200,168,138,0) 65%);filter:blur(10px)}
 .hero-cup>img{width:100%;height:auto;filter:drop-shadow(0 46px 44px rgba(0,0,0,.65))}
 .steam{position:absolute;left:50%;top:-6%;width:130px;height:160px;transform:translateX(-50%);z-index:3;pointer-events:none}
 .steam i{position:absolute;bottom:0;width:15px;height:120px;border-radius:50%;
@@ -306,7 +306,7 @@ section{position:relative;padding:clamp(84px,11vw,140px) 0}
 /* parallax band */
 .band{position:relative;padding:clamp(120px,17vw,200px) 0;overflow:hidden;text-align:center;color:var(--cream)}
 .band-bg{position:absolute;inset:-24% 0;background:url(__IMG2__) center/cover;will-change:transform}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,13,8,.6),rgba(122,30,43,.55))}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,22,16,.62),rgba(61,42,31,.6))}
 .band .inner{position:relative;z-index:2;padding:0 5vw}
 .band h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,5.6rem);text-shadow:0 10px 40px rgba(0,0,0,.45)}
 .band p{letter-spacing:.3em;text-transform:uppercase;font-size:.76rem;font-weight:700;margin-top:16px;color:var(--beige)}
@@ -628,10 +628,10 @@ body.static .reveal{opacity:1;transform:none}
 <!-- PINNED 3D CINEMATIC HERO: scroll = camera -->
 <header class="hero-scroll" id="home">
   <div class="hero" id="hero">
-    <div class="scene scene-bg"><img src="__IMG4__" alt="" fetchpriority="high"></div>
+    <div class="scene scene-bg"><img src="__IMG3__" alt="" fetchpriority="high"></div>
     <div class="scene scene-pour"><img src="__IMG2__" alt="" loading="eager"></div>
-    <div class="scene scene-interior"><img src="__IMG5__" alt="" loading="eager"></div>
-    <div class="scene scene-table"><img src="__IMG6__" alt="" loading="eager"></div>
+    <div class="scene scene-interior"><img src="__IMG4__" alt="" loading="eager"></div>
+    <div class="scene scene-table"><img src="__IMG5__" alt="" loading="eager"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <p class="hero-urdu" id="heroUrdu" lang="ur">سندھڑی</p>
     <div class="hero-word" id="heroWord" aria-hidden="true"><span class="w-left">SIN</span><span class="w-right">DHRI</span></div>
@@ -660,7 +660,7 @@ body.static .reveal{opacity:1;transform:none}
     </div>
     <div class="stage-text st3" id="st3">
       <h2>Mehfil <em>jamao.</em></h2>
-<p>Ajrak walls · Charpai corners · Ek aur cup?</p>
+<p>Warm wood · Charpai corners · Ek aur cup?</p>
     </div>
     <div class="hero-progress" aria-hidden="true">
       <span class="pct" id="heroPct">0%</span>
@@ -687,17 +687,17 @@ body.static .reveal{opacity:1;transform:none}
   <div class="giant" data-parallax aria-hidden="true">MEHFIL</div>
   <div class="wrap story-grid">
     <div class="story-photos reveal">
-      <figure class="sp-main"><img src="__IMG7__" alt="Warm café interior with wooden tables and soft evening light" loading="lazy"></figure>
-      <figure class="sp-ajrak"><img src="__IMG3__" alt="Sindhi ajrak fabric in deep maroon and indigo geometric patterns" loading="lazy"></figure>
-      <figure class="sp-charpai"><img src="__IMG8__" alt="Colourful woven charpai seating in a warm outdoor corner" loading="lazy"></figure>
+      <figure class="sp-main"><img src="__IMG6__" alt="Warm café interior with wooden tables and soft evening light" loading="lazy"></figure>
+      <figure class="sp-ajrak"><img src="__IMG0__" alt="Chai poured from a brass kettle in a high, steaming stream" loading="lazy"></figure>
+      <figure class="sp-charpai"><img src="__IMG7__" alt="Colourful woven charpai seating in a warm outdoor corner" loading="lazy"></figure>
     </div>
     <div class="story-copy">
       <span class="kicker reveal">Our Story · Hamari Kahani</span>
       <h2 class="reveal d1">A dhaba heart,<br><em>a luxury soul.</em></h2>
-      <p class="reveal d2">Sindhri is named for the sweetest mango of Sindh — and built on the oldest Pakistani ritual of all: gathering over a hot cup. Ajrak on the walls, brass on the counter, charpai corners for long conversations, and the smell of elaichi in the air.</p>
+      <p class="reveal d2">Sindhri is named for the sweetest mango of Sindh — and built on the oldest Pakistani ritual of all: gathering over a hot cup. Warm wood and cream walls, brass on the counter, charpai corners for long conversations, and the smell of elaichi in the air.</p>
       <p class="reveal d2">Here, karak chai is poured from height the proper way, doodh patti simmers slow, and espresso is pulled with the same respect. Subah ka nashta ho ya raat ki mehfil — there is always a seat, and always one more cup.</p>
       <div class="story-points reveal d3">
-        <div><b>Ajrak &amp; Brass</b><span>Sindhi craft in every corner, from block-print to kettle.</span></div>
+        <div><b>Brass &amp; Wood</b><span>Warm café craft in every corner, from kettle to counter.</span></div>
         <div><b>Charpai Corners</b><span>Mehfil seating made for dost, family and long talks.</span></div>
         <div><b>Chai, Karak Style</b><span>Strong, milky, elaichi-kissed — poured high, served hot.</span></div>
         <div><b>Coffee, Done Right</b><span>Fresh-ground beans, real crema, proper latte art.</span></div>
@@ -806,7 +806,7 @@ body.static .reveal{opacity:1;transform:none}
         <div class="map-box">
           <div id="map" aria-label="Map of Commander City, Karachi"></div>
           <div class="map-fallback" id="mapFallback">
-            <img src="__IMG9__" alt="Map showing Commander City on the Karachi–Hyderabad Motorway, Sindh" loading="lazy">
+            <img src="__IMG8__" alt="Map showing Commander City on the Karachi–Hyderabad Motorway, Sindh" loading="lazy">
           </div>
         </div>
         <p class="map-credit" id="mapCredit" hidden><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
@@ -821,7 +821,7 @@ body.static .reveal{opacity:1;transform:none}
       <span class="kicker reveal">Reservation · Table Pakki</span>
       <h2 class="reveal d1">Book your<br><em>mehfil corner</em></h2>
       <p class="reveal d2">Tell us when, and how many dost are coming. We will prepare a ready-to-send reservation message you can copy and share with the café.</p>
-      <div class="res-photo reveal d3"><img src="__IMG5__" alt="Café tables glowing in warm evening light" loading="lazy"></div>
+      <div class="res-photo reveal d3"><img src="__IMG4__" alt="Café tables glowing in warm evening light" loading="lazy"></div>
     </div>
     <form class="res reveal d1" id="resForm">
       <div class="f-row">
@@ -907,7 +907,7 @@ body.static .reveal{opacity:1;transform:none}
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
   <button class="icon-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
-  <figure><img id="lbImg" src="__IMG10__" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <figure><img id="lbImg" src="__IMG9__" alt=""><figcaption id="lbCap"></figcaption></figure>
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
 </div>
 
@@ -960,42 +960,42 @@ $$(".reveal").forEach(function(el){io.observe(el)});
 /* ---------- DATA ---------- */
 var MENU={
  "Signature Coffee":[
-  {n:"Sindhri Signature Latte",d:"Double espresso, velvet milk, a whisper of elaichi and latte art.",p:650,img:"__IMG11__",tag:"Signature"},
-  {n:"Espresso, Sindhri Roast",d:"Fresh-ground, thick golden crema, straight and honest.",p:400,img:"__IMG12__"},
-  {n:"Cappuccino Classic",d:"Equal parts espresso, steamed milk and cloud foam, cocoa dust.",p:550,img:"__IMG13__"},
-  {n:"Affogato Kulfi Style",d:"Hot espresso poured over vanilla scoops — desi meets Italian.",p:700,img:"__IMG14__",tag:"Must Try"}],
+  {n:"Sindhri Signature Latte",d:"Double espresso, velvet milk, a whisper of elaichi and latte art.",p:650,img:"__IMG10__",tag:"Signature"},
+  {n:"Espresso, Sindhri Roast",d:"Fresh-ground, thick golden crema, straight and honest.",p:400,img:"__IMG11__"},
+  {n:"Cappuccino Classic",d:"Equal parts espresso, steamed milk and cloud foam, cocoa dust.",p:550,img:"__IMG12__"},
+  {n:"Affogato Kulfi Style",d:"Hot espresso poured over vanilla scoops — desi meets Italian.",p:700,img:"__IMG13__",tag:"Must Try"}],
  "Karak Chai":[
   {n:"Karak Chai, Brass Kettle",d:"Strong, milky, elaichi-kissed — poured from height, the proper way.",p:250,img:"__IMG2__",tag:"Signature"},
-  {n:"Kulhad Doodh Patti",d:"Slow-simmered all-milk tea in a terracotta kulhad. Mitti ki khushboo.",p:300,img:"__IMG10__"},
-  {n:"Doodh Patti Glass",d:"Dhaba-style glass, full doodh, halki si malai on top.",p:220,img:"__IMG15__"},
-  {n:"Masala Chai",d:"Adrak, elaichi, long and kali mirch — garam masala warmth.",p:280,img:"__IMG16__"}],
+  {n:"Kulhad Doodh Patti",d:"Slow-simmered all-milk tea in a terracotta kulhad. Mitti ki khushboo.",p:300,img:"__IMG9__"},
+  {n:"Doodh Patti Glass",d:"Dhaba-style glass, full doodh, halki si malai on top.",p:220,img:"__IMG14__"},
+  {n:"Masala Chai",d:"Adrak, elaichi, long and kali mirch — garam masala warmth.",p:280,img:"__IMG15__"}],
  "Cold Coffee":[
-  {n:"Iced Latte",d:"Double shot over cold milk and ice, lightly sweet.",p:600,img:"__IMG17__"},
-  {n:"Cold Brew, 18-Hour",d:"Slow-steeped, smooth and chocolatey, served over a big cube.",p:650,img:"__IMG18__",tag:"Slow Brew"},
-  {n:"Coffee Frappe",d:"Blended thick with whipped cream and cocoa.",p:750,img:"__IMG19__"},
-  {n:"Cold Coffee Shake",d:"Coffee, vanilla and chocolate in one tall, frosty glass.",p:800,img:"__IMG20__"}],
+  {n:"Iced Latte",d:"Double shot over cold milk and ice, lightly sweet.",p:600,img:"__IMG16__"},
+  {n:"Cold Brew, 18-Hour",d:"Slow-steeped, smooth and chocolatey, served over a big cube.",p:650,img:"__IMG17__",tag:"Slow Brew"},
+  {n:"Coffee Frappe",d:"Blended thick with whipped cream and cocoa.",p:750,img:"__IMG18__"},
+  {n:"Cold Coffee Shake",d:"Coffee, vanilla and chocolate in one tall, frosty glass.",p:800,img:"__IMG19__"}],
  "Desi Nashta":[
-  {n:"Halwa Puri Nashta",d:"Puffed puris, channay, aloo tarkari and sooji halwa. Sunday sorted.",p:550,img:"__IMG6__",tag:"Weekend"},
-  {n:"Aloo Paratha + Chai",d:"Crisp desi-ghee paratha with raita, and a karak chai on the side.",p:450,img:"__IMG21__"},
-  {n:"Bun Kebab, Karachi Style",d:"Shami kebab, imli chutney, pyaaz — the city's favourite bun.",p:350,img:"__IMG22__"},
-  {n:"Butter Croissant",d:"Flaky, golden, baked fresh — for the coffee-first crowd.",p:400,img:"__IMG23__"}],
+  {n:"Halwa Puri Nashta",d:"Puffed puris, channay, aloo tarkari and sooji halwa. Sunday sorted.",p:550,img:"__IMG5__",tag:"Weekend"},
+  {n:"Aloo Paratha + Chai",d:"Crisp desi-ghee paratha with raita, and a karak chai on the side.",p:450,img:"__IMG20__"},
+  {n:"Bun Kebab, Karachi Style",d:"Shami kebab, imli chutney, pyaaz — the city's favourite bun.",p:350,img:"__IMG21__"},
+  {n:"Butter Croissant",d:"Flaky, golden, baked fresh — for the coffee-first crowd.",p:400,img:"__IMG22__"}],
  "Mithaas & Desserts":[
-  {n:"Garam Jalebi",d:"Crisp, syrup-soaked spirals, fried fresh through the day.",p:300,img:"__IMG24__",tag:"Garam Garam"},
-  {n:"Gulab Jamun (4 pc)",d:"Soft khoya jamun in rose syrup with pista dust.",p:350,img:"__IMG25__"},
-  {n:"Basque Cheesecake",d:"Caramelised top, creamy centre — pairs with karak chai.",p:650,img:"__IMG26__"},
-  {n:"Chocolate Fudge Cake",d:"Dark, dense and unapologetic, with ganache.",p:600,img:"__IMG27__"}],
+  {n:"Garam Jalebi",d:"Crisp, syrup-soaked spirals, fried fresh through the day.",p:300,img:"__IMG23__",tag:"Garam Garam"},
+  {n:"Gulab Jamun (4 pc)",d:"Soft khoya jamun in rose syrup with pista dust.",p:350,img:"__IMG24__"},
+  {n:"Basque Cheesecake",d:"Caramelised top, creamy centre — pairs with karak chai.",p:650,img:"__IMG25__"},
+  {n:"Chocolate Fudge Cake",d:"Dark, dense and unapologetic, with ganache.",p:600,img:"__IMG26__"}],
  "Snacks":[
-  {n:"Crispy Samosa (2 pc)",d:"Aloo-matar filling, imli aur hari chutney ke saath.",p:200,img:"__IMG28__"},
-  {n:"Club Sandwich",d:"Triple-layered, grilled, with fries on the side.",p:700,img:"__IMG29__"},
-  {n:"Bun Kebab Platter",d:"Two bun kebabs, fries and chutneys — mehfil size.",p:650,img:"__IMG22__"},
-  {n:"Paratha Roll",d:"Flaky paratha wrapped around spicy chicken and chutney.",p:500,img:"__IMG21__"}]
+  {n:"Crispy Samosa (2 pc)",d:"Aloo-matar filling, imli aur hari chutney ke saath.",p:200,img:"__IMG27__"},
+  {n:"Club Sandwich",d:"Triple-layered, grilled, with fries on the side.",p:700,img:"__IMG28__"},
+  {n:"Bun Kebab Platter",d:"Two bun kebabs, fries and chutneys — mehfil size.",p:650,img:"__IMG21__"},
+  {n:"Paratha Roll",d:"Flaky paratha wrapped around spicy chicken and chutney.",p:500,img:"__IMG20__"}]
 };
 var JOURNEY=[
  {word:"CHAI",split:2,n:"Kulhad Doodh Patti",d:"Slow-simmered all-milk chai in a terracotta kulhad — mitti ki khushboo, har ghont mein.",p:300,img:"__IMG1__",bg:"#2A1608",cutout:true},
- {word:"COFFEE",split:3,n:"Cappuccino Classic",d:"Double shot, steamed milk, cloud foam — espresso with Sindhri respect.",p:550,img:"__IMG13__",bg:"#1F3A5F"},
- {word:"NASHTA",split:3,n:"Halwa Puri Nashta",d:"Puffed puris, channay, aloo tarkari, sooji halwa. Subah ka scene set.",p:550,img:"__IMG6__",bg:"#7A1E2B"},
- {word:"MITHAAS",split:3,n:"Garam Jalebi",d:"Crisp spirals straight from the karahi, syrup dripping. Garam garam!",p:300,img:"__IMG24__",bg:"#8A4B12"},
- {word:"KARACHI",split:3,n:"Bun Kebab, Karachi Style",d:"Shami kebab, imli chutney, pyaaz — sheher ka sab se pyara bun.",p:350,img:"__IMG22__",bg:"#2E6B4F"}
+ {word:"COFFEE",split:3,n:"Cappuccino Classic",d:"Double shot, steamed milk, cloud foam — espresso with Sindhri respect.",p:550,img:"__IMG12__",bg:"#3D2A1F"},
+ {word:"NASHTA",split:3,n:"Halwa Puri Nashta",d:"Puffed puris, channay, aloo tarkari, sooji halwa. Subah ka scene set.",p:550,img:"__IMG5__",bg:"#5A3D2A"},
+ {word:"MITHAAS",split:3,n:"Garam Jalebi",d:"Crisp spirals straight from the karahi, syrup dripping. Garam garam!",p:300,img:"__IMG23__",bg:"#6E4B32"},
+ {word:"KARACHI",split:3,n:"Bun Kebab, Karachi Style",d:"Shami kebab, imli chutney, pyaaz — sheher ka sab se pyara bun.",p:350,img:"__IMG21__",bg:"#2E1F16"}
 ];
 
 /* ---------- TRAY ---------- */
@@ -1216,11 +1216,11 @@ $$(".chip",brewBox).forEach(function(ch){ch.addEventListener("click",function(){
 refreshBrew();
 
 var BREW_STEPS=[
- {img:"__IMG30__",t:"Step 1 · Tayyari",d:"Fresh beans ground, chai patti measured — sab kuch taaza."},
+ {img:"__IMG29__",t:"Step 1 · Tayyari",d:"Fresh beans ground, chai patti measured — sab kuch taaza."},
  {img:"__IMG0__",t:"Step 2 · Extraction / Ubaal",d:"Espresso pulls slow, chai simmers on a gentle flame."},
  {img:"__IMG2__",t:"Step 3 · Doodh & Pour",d:"Steamed milk, or the famous high pour from the brass kettle."},
- {img:"__IMG11__",t:"Step 4 · Final Touch",d:"Latte art, malai top, elaichi dust — jaisa aap ne kaha."},
- {img:"__IMG10__",t:"Step 5 · Tayyar Hai!",d:"Your cup is ready. Garam garam, mehfil ke naam."}
+ {img:"__IMG10__",t:"Step 4 · Final Touch",d:"Latte art, malai top, elaichi dust — jaisa aap ne kaha."},
+ {img:"__IMG9__",t:"Step 5 · Tayyar Hai!",d:"Your cup is ready. Garam garam, mehfil ke naam."}
 ];
 var brewFrame=$("#brewFrame"),capT=$("#brewCapTitle"),capD=$("#brewCapText"),stepsBar=$("#brewSteps");
 BREW_STEPS.forEach(function(s){
@@ -1249,7 +1249,7 @@ $("#brewBtn").addEventListener("click",function(){
       showBrewStep(i);
       if(i===BREW_STEPS.length-1){
         setTimeout(function(){
-          addToTray({n:"Brew Lab: "+brewName(),p:brewTotal(),img:"__IMG10__"});
+          addToTray({n:"Brew Lab: "+brewName(),p:brewTotal(),img:"__IMG9__"});
           btn.disabled=false;btn.textContent="Brew My Cup";brewing=false;window.__sindhriBrewing=false;
           setTray(true);
         },reduced?60:900);
@@ -1261,15 +1261,15 @@ $("#brewBtn").addEventListener("click",function(){
 /* ---------- GALLERY + LIGHTBOX ---------- */
 var GALLERY=[
  {img:"__IMG2__",cap:"Karak Chai · Brass Kettle"},
- {img:"__IMG4__",cap:"The Mehfil Hall"},
- {img:"__IMG10__",cap:"Kulhad Doodh Patti"},
- {img:"__IMG24__",cap:"Garam Jalebi"},
- {img:"__IMG3__",cap:"Ajrak Craft of Sindh"},
- {img:"__IMG30__",cap:"At the Brew Bar"},
- {img:"__IMG6__",cap:"Halwa Puri Nashta"},
- {img:"__IMG31__",cap:"Truck Art Colours"},
- {img:"__IMG11__",cap:"Latte Art"},
- {img:"__IMG8__",cap:"Charpai Corner"}
+ {img:"__IMG3__",cap:"The Mehfil Hall"},
+ {img:"__IMG9__",cap:"Kulhad Doodh Patti"},
+ {img:"__IMG23__",cap:"Garam Jalebi"},
+ {img:"__IMG14__",cap:"Doodh Patti Glass"},
+ {img:"__IMG29__",cap:"At the Brew Bar"},
+ {img:"__IMG5__",cap:"Halwa Puri Nashta"},
+ {img:"__IMG21__",cap:"Bun Kebab · Karachi Style"},
+ {img:"__IMG10__",cap:"Latte Art"},
+ {img:"__IMG7__",cap:"Charpai Corner"}
 ];
 var gTrack=$("#galleryTrack"),gVp=$("#galleryViewport");
 gTrack.innerHTML=GALLERY.map(function(g,i){
@@ -1403,7 +1403,7 @@ var threeState=null;
     camera.position.set(0,0,15);
     scene.add(new THREE.AmbientLight(0xffe6c4,.85));
     var key=new THREE.DirectionalLight(0xffc98a,2.4);key.position.set(5,7,8);scene.add(key);
-    var rim=new THREE.PointLight(0xe9a13b,60,40);rim.position.set(-6,-3,4);scene.add(rim);
+    var rim=new THREE.PointLight(0xc8a88a,60,40);rim.position.set(-6,-3,4);scene.add(rim);
 
     var isMobile=window.innerWidth<760;
     var COUNT=isMobile?70:115;
@@ -1420,7 +1420,7 @@ var threeState=null;
         rx:Math.random()*Math.PI*2,ry:Math.random()*Math.PI*2,
         sx:(Math.random()-.5)*.9,sy:(Math.random()-.5)*1.1,
         bob:Math.random()*Math.PI*2,s:.55+Math.random()*.9});
-      color.set(cardamom?0x4c6630:(Math.random()<.5?0x38200f:0x533218));
+      color.set(cardamom?0x9a7b4f:(Math.random()<.5?0x38200f:0x533218));
       beans.setColorAt(i,color);
     }
     if(beans.instanceColor)beans.instanceColor.needsUpdate=true;
@@ -1436,7 +1436,7 @@ var threeState=null;
     }
     var dustGeo=new THREE.BufferGeometry();
     dustGeo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-    var dustMat=new THREE.PointsMaterial({color:0xe9a13b,size:.055,transparent:true,opacity:.75,
+    var dustMat=new THREE.PointsMaterial({color:0xc8a88a,size:.055,transparent:true,opacity:.75,
       blending:THREE.AdditiveBlending,depthWrite:false});
     var dust=new THREE.Points(dustGeo,dustMat);
     scene.add(dust);
@@ -1629,5 +1629,5 @@ $$(".story-photos figure").forEach(function(fig,i){
 window.addEventListener("load",function(){ScrollTrigger.refresh();});
 })();
 </script>
-<script src="imgs0.js"></script><script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script src="imgs4.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1){el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));}});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script src="imgs2.js"></script><script src="imgs3.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
 </html>
